@@ -65,28 +65,45 @@ async function getVideoMetadata(filePath: string): Promise<any> {
   });
 }
 
-// Helper function to upscale video using ffmpeg
-async function upscaleVideo(inputPath: string, outputPath: string, targetResolution: string, qualitySetting: string, videoId: string): Promise<void> {
+// Helper function to upscale video using ffmpeg with frame interpolation
+async function upscaleVideo(inputPath: string, outputPath: string, targetResolution: string, qualitySetting: string, videoId: string, targetFrameRate: number = 60, enableInterpolation: boolean = true): Promise<void> {
   return new Promise((resolve, reject) => {
     const scaleFilter = targetResolution === "3840x2160" ? "scale=3840:2160" : "scale=2560:1440";
     
-    // Quality settings
+    // Build video filter chain
+    let videoFilters = [scaleFilter];
+    
+    // Add frame interpolation for smoother playback
+    if (enableInterpolation && targetFrameRate > 30) {
+      // Use minterpolate filter for motion-compensated frame interpolation
+      videoFilters.push(`minterpolate=fps=${targetFrameRate}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`);
+    }
+    
+    const filterComplex = videoFilters.join(',');
+    
+    // Quality settings with optimizations for interpolated frames
     const qualityParams = {
-      standard: ['-crf', '23', '-preset', 'fast'],
-      high: ['-crf', '20', '-preset', 'medium'],
-      maximum: ['-crf', '18', '-preset', 'slow']
+      standard: ['-crf', '25', '-preset', 'fast', '-tune', 'film'],
+      high: ['-crf', '22', '-preset', 'medium', '-tune', 'film'],
+      maximum: ['-crf', '20', '-preset', 'slow', '-tune', 'film']
     };
 
-    const ffmpeg = spawn('ffmpeg', [
+    const ffmpegArgs = [
       '-i', inputPath,
-      '-vf', scaleFilter,
+      '-vf', filterComplex,
       '-c:v', 'libx264',
+      '-profile:v', 'high',
+      '-level', '4.2',
+      '-pix_fmt', 'yuv420p',
       ...qualityParams[qualitySetting as keyof typeof qualityParams] || qualityParams.high,
       '-c:a', 'aac',
+      '-b:a', '128k',
       '-progress', '-',
       '-y',
       outputPath
-    ]);
+    ];
+
+    const ffmpeg = spawn('ffmpeg', ffmpegArgs);
 
     let stderr = '';
 
@@ -162,8 +179,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fileSize: req.file.size,
         duration: Math.round(parseFloat(metadata.format.duration)),
         frameRate: Math.round(eval(videoStream.r_frame_rate)),
+        targetFrameRate: 60,
         codec: videoStream.codec_name,
         qualitySetting: "high",
+        frameInterpolation: true,
         progressPercentage: 0,
         processingStats: null,
         status: ProcessingStatus.UPLOADED,
@@ -193,7 +212,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Start processing video
   app.post('/api/videos/:id/process', async (req, res) => {
     try {
-      const { qualitySetting, targetResolution } = req.body;
+      const { qualitySetting, targetResolution, targetFrameRate, frameInterpolation } = req.body;
       const video = await storage.getVideo(req.params.id);
       
       if (!video) {
@@ -209,17 +228,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: ProcessingStatus.PROCESSING,
         qualitySetting: qualitySetting || 'high',
         targetResolution: targetResolution || '3840x2160',
+        targetFrameRate: targetFrameRate || 60,
+        frameInterpolation: frameInterpolation !== false,
         progressPercentage: 0,
       });
 
       // Start processing in background
       const outputPath = path.join(uploadDir, `enhanced_${video.id}.mp4`);
-      upscaleVideo(video.originalPath, outputPath, targetResolution || '3840x2160', qualitySetting || 'high', video.id)
-        .catch(error => {
-          console.error('Processing error:', error);
-        });
+      upscaleVideo(
+        video.originalPath, 
+        outputPath, 
+        targetResolution || '3840x2160', 
+        qualitySetting || 'high', 
+        video.id,
+        targetFrameRate || 60,
+        frameInterpolation !== false
+      ).catch(error => {
+        console.error('Processing error:', error);
+      });
 
-      res.json({ message: 'Processing started' });
+      res.json({ message: 'Processing started with frame interpolation' });
     } catch (error) {
       console.error('Process start error:', error);
       res.status(500).json({ message: 'Failed to start processing' });

@@ -71,6 +71,12 @@ export default function VideoAnalysis({ video }: VideoAnalysisProps) {
             </span>
           </div>
           <div className="flex justify-between">
+            <span className="text-gray-600">Frame Rate:</span>
+            <span className="font-medium text-gray-900" data-testid="original-frame-rate">
+              {video.frameRate || 0} fps
+            </span>
+          </div>
+          <div className="flex justify-between">
             <span className="text-gray-600">File Size:</span>
             <span className="font-medium text-gray-900" data-testid="original-file-size">
               {formatFileSize(video.fileSize || 0)}
@@ -152,9 +158,15 @@ export default function VideoAnalysis({ video }: VideoAnalysisProps) {
             </span>
           </div>
           <div className="flex justify-between">
+            <span className="text-gray-600">Target Frame Rate:</span>
+            <span className="font-medium text-green-600" data-testid="target-frame-rate">
+              {video.targetFrameRate || 60} fps
+            </span>
+          </div>
+          <div className="flex justify-between">
             <span className="text-gray-600">Enhancement:</span>
             <span className="font-medium text-primary" data-testid="enhancement-type">
-              AI Upscaling
+              AI Upscaling + Frame Interpolation
             </span>
           </div>
           <div className="flex justify-between">

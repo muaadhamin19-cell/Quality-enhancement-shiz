@@ -15,6 +15,8 @@ interface ProcessingControlsProps {
 export default function ProcessingControls({ video, onProcessingStarted }: ProcessingControlsProps) {
   const [qualitySetting, setQualitySetting] = useState("high");
   const [targetResolution, setTargetResolution] = useState("3840x2160");
+  const [targetFrameRate, setTargetFrameRate] = useState(60);
+  const [frameInterpolation, setFrameInterpolation] = useState(true);
   const { toast } = useToast();
 
   const startProcessingMutation = useMutation({
@@ -22,6 +24,8 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
       const response = await apiRequest("POST", `/api/videos/${video.id}/process`, {
         qualitySetting,
         targetResolution,
+        targetFrameRate,
+        frameInterpolation,
       });
       return response.json();
     },
@@ -31,11 +35,13 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
         status: "processing",
         qualitySetting,
         targetResolution,
+        targetFrameRate,
+        frameInterpolation,
         progressPercentage: 0,
       });
       toast({
         title: "Processing started",
-        description: "Your video enhancement has begun. This may take several minutes.",
+        description: `Enhancing to ${targetFrameRate}fps and ${targetResolution === "3840x2160" ? "4K" : "1440p"} resolution. This may take several minutes.`,
       });
     },
     onError: (error) => {
@@ -52,11 +58,15 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
           <h3 className="text-xl font-semibold text-gray-900 mb-2">Enhancement Settings</h3>
-          <p className="text-gray-600">Configure your video enhancement preferences</p>
+          <p className="text-gray-600">Configure video upscaling and frame rate enhancement</p>
+          <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 text-sm rounded-full">
+            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+            Frame interpolation enabled for smoother playback
+          </div>
         </div>
 
         {/* Settings Panel */}
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="min-w-0">
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Enhancement Quality
@@ -84,6 +94,22 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
               <SelectContent>
                 <SelectItem value="3840x2160">4K (3840×2160)</SelectItem>
                 <SelectItem value="2560x1440">1440p (2560×1440)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="min-w-0">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Target Frame Rate
+            </label>
+            <Select value={targetFrameRate.toString()} onValueChange={(value) => setTargetFrameRate(parseInt(value))}>
+              <SelectTrigger className="w-full" data-testid="target-framerate-select">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="30">30 FPS</SelectItem>
+                <SelectItem value="60">60 FPS (Smooth)</SelectItem>
+                <SelectItem value="120">120 FPS (Ultra Smooth)</SelectItem>
               </SelectContent>
             </Select>
           </div>

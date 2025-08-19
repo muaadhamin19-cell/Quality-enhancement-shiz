@@ -12,8 +12,10 @@ export const videoSchema = z.object({
   fileSize: z.number().nullable(),
   duration: z.number().nullable(), // in seconds
   frameRate: z.number().nullable(),
+  targetFrameRate: z.number().default(60), // target frame rate for interpolation
   codec: z.string().nullable(),
   qualitySetting: z.string().default("high"), // standard, high, maximum
+  frameInterpolation: z.boolean().default(true), // enable frame interpolation for smoother video
   progressPercentage: z.number().default(0),
   processingStats: z.any().nullable(), // frames processed, time elapsed, etc.
   createdAt: z.date(),
