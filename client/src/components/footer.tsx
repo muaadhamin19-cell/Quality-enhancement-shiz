@@ -10,7 +10,7 @@ export default function Footer() {
               <div className="adobe-button-primary rounded-lg p-2">
                 <Video className="text-white h-5 w-5" />
               </div>
-              <span className="text-lg font-semibold text-foreground">Enhance<span className="text-primary">AI</span></span>
+              <span className="text-lg font-semibold text-foreground">Quality Enhancement <span className="text-primary">AI</span></span>
             </div>
             <p className="text-muted-foreground text-sm">
               Professional AI-powered video enhancement for creators and professionals.
@@ -51,7 +51,7 @@ export default function Footer() {
         <div className="border-t border-border pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-muted-foreground">
-              &copy; 2024 EnhanceAI. All rights reserved.
+              &copy; 2024 Quality Enhancement AI by mu44dh. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="#" className="text-muted-foreground hover:text-primary transition-colors">

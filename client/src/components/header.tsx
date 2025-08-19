@@ -15,9 +15,9 @@ export default function Header() {
             </div>
             <div>
               <h1 className="text-xl font-semibold text-foreground tracking-tight">
-                Enhance<span className="text-primary">AI</span>
+                Quality Enhancement <span className="text-primary">AI</span>
               </h1>
-              <p className="text-xs text-muted-foreground font-medium">Professional Video Enhancement</p>
+              <p className="text-xs text-muted-foreground font-medium">by mu44dh</p>
             </div>
           </div>
           
