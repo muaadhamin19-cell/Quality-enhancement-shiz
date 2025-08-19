@@ -92,68 +92,73 @@ export default function UploadZone({ onVideoUploaded }: UploadZoneProps) {
   const isUploading = uploadMutation.isPending;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
-      <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Upload Your Video</h2>
-        <p className="text-gray-600">
-          Drag and drop your video file or click to browse. Supports MP4, AVI, MOV formats.
+    <div className="adobe-panel p-8">
+      <div className="text-center mb-8">
+        <h2 className="text-2xl font-semibold text-foreground mb-3 tracking-tight">Import Media</h2>
+        <p className="text-muted-foreground">
+          Drag and drop your video files or browse to import. Supports MP4, AVI, MOV formats up to 2GB.
         </p>
       </div>
 
       <div
         {...getRootProps()}
-        className={`
-          border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors
-          ${isDragActive 
-            ? 'border-primary bg-blue-50' 
-            : 'border-gray-300 bg-gray-50 hover:border-primary hover:bg-gray-100'
-          }
-          ${isUploading ? 'pointer-events-none opacity-50' : ''}
-        `}
+        className={`adobe-upload-zone p-12 text-center cursor-pointer transition-all duration-300 relative z-10 ${
+          isDragActive ? 'drag-active' : ''
+        } ${isUploading ? 'pointer-events-none opacity-50' : ''}`}
         data-testid="upload-zone"
       >
         <input {...getInputProps()} />
         
-        <div className="space-y-4">
-          <div className="text-6xl text-gray-400">
-            <CloudUpload className="mx-auto h-16 w-16" />
+        <div className="space-y-6 relative z-20">
+          <div className="flex justify-center">
+            <div className="p-4 rounded-2xl bg-surface border border-border">
+              <CloudUpload className="h-12 w-12 text-primary mx-auto" />
+            </div>
           </div>
           
-          <div>
-            <p className="text-xl font-semibold text-gray-700 mb-2">
-              {isDragActive ? 'Drop your video here' : 'Drop your video here'}
-            </p>
-            <p className="text-gray-500 mb-4">or click to select files</p>
+          <div className="space-y-4">
+            <div>
+              <p className="text-lg font-medium text-foreground mb-2">
+                {isDragActive ? 'Release to import' : 'Import your video files'}
+              </p>
+              <p className="text-muted-foreground mb-6">Drag and drop or click to browse</p>
+            </div>
             
             <Button 
-              className="bg-primary text-white hover:bg-blue-700"
+              className="adobe-button-primary border-0 text-white font-medium px-6 py-3 text-sm"
               disabled={isUploading}
               data-testid="browse-files-button"
             >
               <FolderOpen className="mr-2 h-4 w-4" />
-              Browse Files
+              Browse Media
             </Button>
           </div>
           
-          <div className="text-sm text-gray-400">
-            Maximum file size: 2GB • Supported formats: MP4, AVI, MOV
+          <div className="text-xs text-muted-foreground flex items-center justify-center space-x-4">
+            <span>Max: 2GB</span>
+            <span>•</span>
+            <span>MP4, AVI, MOV</span>
           </div>
         </div>
       </div>
 
       {isUploading && (
-        <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-blue-900">Uploading video...</span>
-            <span className="text-sm text-blue-700" data-testid="upload-progress-text">
+        <div className="mt-6 adobe-panel p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-foreground">Importing media...</span>
+            </div>
+            <span className="text-sm text-primary font-medium" data-testid="upload-progress-text">
               {uploadProgress}%
             </span>
           </div>
-          <Progress 
-            value={uploadProgress} 
-            className="h-2"
-            data-testid="upload-progress-bar"
-          />
+          <div className="adobe-progress-bar h-2">
+            <div 
+              className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-300"
+              style={{ width: `${uploadProgress}%` }}
+            />
+          </div>
         </div>
       )}
     </div>

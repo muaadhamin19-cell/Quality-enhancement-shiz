@@ -12,14 +12,24 @@ export default function Home() {
   const [currentVideo, setCurrentVideo] = useState<Video | null>(null);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-6 lg:px-8 py-8 space-y-8">
+        <div className="text-center py-8">
+          <h1 className="text-4xl font-bold text-foreground mb-4 tracking-tight">
+            Professional Video Enhancement
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Transform your videos with AI-powered upscaling and frame interpolation. 
+            Achieve cinematic quality with professional-grade enhancement tools.
+          </p>
+        </div>
+        
         <UploadZone onVideoUploaded={setCurrentVideo} />
         
         {currentVideo && (
-          <>
+          <div className="space-y-8">
             <VideoAnalysis video={currentVideo} />
             
             {currentVideo.status === "uploaded" && (
@@ -42,7 +52,7 @@ export default function Home() {
                 onProcessAnother={() => setCurrentVideo(null)}
               />
             )}
-          </>
+          </div>
         )}
       </main>
       

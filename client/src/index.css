@@ -3,38 +3,46 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(220 14% 7%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(220 14% 7%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(220 14% 7%);
-  --primary: hsl(217 91% 60%);
+  /* Adobe-inspired color scheme */
+  --background: hsl(218 27% 8%);
+  --foreground: hsl(0 0% 95%);
+  --card: hsl(218 20% 11%);
+  --card-foreground: hsl(0 0% 95%);
+  --popover: hsl(218 20% 11%);
+  --popover-foreground: hsl(0 0% 95%);
+  --primary: hsl(219 100% 65%);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(220 14% 96%);
-  --secondary-foreground: hsl(220 14% 7%);
-  --muted: hsl(220 14% 96%);
-  --muted-foreground: hsl(220 9% 46%);
-  --accent: hsl(220 14% 96%);
-  --accent-foreground: hsl(220 14% 7%);
-  --destructive: hsl(0 84% 60%);
+  --secondary: hsl(218 15% 15%);
+  --secondary-foreground: hsl(0 0% 80%);
+  --muted: hsl(218 15% 15%);
+  --muted-foreground: hsl(0 0% 60%);
+  --accent: hsl(219 100% 65%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 75% 60%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(220 13% 91%);
-  --input: hsl(220 13% 91%);
-  --ring: hsl(217 91% 60%);
-  --radius: 0.5rem;
-  --success: hsl(142 71% 45%);
-  --warning: hsl(43 96% 56%);
-  --surface: hsl(0 0% 100%);
-  --sidebar: hsl(0 0% 100%);
-  --sidebar-foreground: hsl(220 14% 7%);
-  --sidebar-primary: hsl(217 91% 60%);
+  --border: hsl(218 15% 20%);
+  --input: hsl(218 15% 15%);
+  --ring: hsl(219 100% 65%);
+  --radius: 0.75rem;
+  --success: hsl(142 76% 55%);
+  --warning: hsl(38 92% 50%);
+  --surface: hsl(218 20% 11%);
+  --surface-hover: hsl(218 15% 15%);
+  --surface-selected: hsl(218 25% 18%);
+  --sidebar: hsl(218 27% 8%);
+  --sidebar-foreground: hsl(0 0% 95%);
+  --sidebar-primary: hsl(219 100% 65%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(220 14% 96%);
-  --sidebar-accent-foreground: hsl(220 14% 7%);
-  --sidebar-border: hsl(220 13% 91%);
-  --sidebar-ring: hsl(217 91% 60%);
+  --sidebar-accent: hsl(218 15% 15%);
+  --sidebar-accent-foreground: hsl(0 0% 80%);
+  --sidebar-border: hsl(218 15% 20%);
+  --sidebar-ring: hsl(219 100% 65%);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  /* Adobe-style gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(219 100% 65%) 0%, hsl(240 100% 70%) 100%);
+  --gradient-surface: linear-gradient(145deg, hsl(218 20% 11%) 0%, hsl(218 25% 13%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(219 100% 65%) 0%, hsl(260 100% 70%) 100%);
 }
 
 .dark {
@@ -70,6 +78,90 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+}
+
+/* Adobe-style custom components */
+.adobe-panel {
+  background: var(--gradient-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 0 0 1px hsl(219 100% 65% / 0.1),
+    0 8px 32px hsl(0 0% 0% / 0.3),
+    0 4px 16px hsl(0 0% 0% / 0.2);
+}
+
+.adobe-button-primary {
+  background: var(--gradient-primary);
+  border: 1px solid hsl(219 100% 65% / 0.3);
+  box-shadow: 
+    0 0 0 1px hsl(219 100% 65% / 0.2),
+    0 4px 16px hsl(219 100% 65% / 0.3),
+    inset 0 1px 0 hsl(0 0% 100% / 0.1);
+  transition: all 0.2s ease;
+}
+
+.adobe-button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 0 0 1px hsl(219 100% 65% / 0.3),
+    0 6px 20px hsl(219 100% 65% / 0.4),
+    inset 0 1px 0 hsl(0 0% 100% / 0.15);
+}
+
+.adobe-upload-zone {
+  background: var(--gradient-surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+.adobe-upload-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.adobe-upload-zone.drag-active::before {
+  opacity: 0.1;
+}
+
+.adobe-upload-zone.drag-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px hsl(219 100% 65% / 0.1);
+}
+
+.adobe-progress-bar {
+  background: var(--surface);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.adobe-progress-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  border-radius: inherit;
+  transform-origin: left;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.glass-morphism {
+  background: hsl(218 20% 11% / 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid hsl(0 0% 100% / 0.1);
 }
 
 @layer utilities {

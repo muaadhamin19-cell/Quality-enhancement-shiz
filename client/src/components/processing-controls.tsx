@@ -54,22 +54,22 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
   });
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+    <div className="adobe-panel p-8">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">Enhancement Settings</h3>
-          <p className="text-gray-600">Configure video upscaling and frame rate enhancement</p>
-          <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 text-sm rounded-full">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            Frame interpolation enabled for smoother playback
+          <h3 className="text-xl font-medium text-foreground mb-3 tracking-tight">Enhancement Pipeline</h3>
+          <p className="text-muted-foreground mb-4">Configure video upscaling and frame rate enhancement</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface border border-border text-foreground text-sm rounded-full">
+            <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+            <span className="font-medium">AI Frame Interpolation</span>
           </div>
         </div>
 
         {/* Settings Panel */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="min-w-0">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Enhancement Quality
+            <label className="block text-sm font-medium text-foreground mb-3">
+              Quality Preset
             </label>
             <Select value={qualitySetting} onValueChange={setQualitySetting}>
               <SelectTrigger className="w-full" data-testid="quality-setting-select">
@@ -84,8 +84,8 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
           </div>
           
           <div className="min-w-0">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Target Resolution
+            <label className="block text-sm font-medium text-foreground mb-3">
+              Output Resolution
             </label>
             <Select value={targetResolution} onValueChange={setTargetResolution}>
               <SelectTrigger className="w-full" data-testid="target-resolution-select">
@@ -99,7 +99,7 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
           </div>
 
           <div className="min-w-0">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground mb-3">
               Target Frame Rate
             </label>
             <Select value={targetFrameRate.toString()} onValueChange={(value) => setTargetFrameRate(parseInt(value))}>
@@ -119,13 +119,13 @@ export default function ProcessingControls({ video, onProcessingStarted }: Proce
       {/* Processing Controls */}
       <div className="mt-8 flex flex-col sm:flex-row gap-4">
         <Button 
-          className="bg-primary text-white hover:bg-blue-700 flex-1 sm:flex-initial"
+          className="adobe-button-primary border-0 text-white font-medium px-8 py-3 text-sm flex-1 sm:flex-initial"
           onClick={() => startProcessingMutation.mutate()}
           disabled={startProcessingMutation.isPending}
           data-testid="start-enhancement-button"
         >
           <Play className="mr-2 h-4 w-4" />
-          {startProcessingMutation.isPending ? "Starting..." : "Start Enhancement"}
+          {startProcessingMutation.isPending ? "Initializing..." : "Begin Enhancement"}
         </Button>
         
         <Button 

@@ -30,32 +30,28 @@ export default function VideoAnalysis({ video }: VideoAnalysisProps) {
   const estimatedSize = video.fileSize ? Math.round((video.fileSize / (1024 * 1024)) * 6.67) : 0; // Rough 4K estimate
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 mb-8">
+    <div className="grid lg:grid-cols-2 gap-6">
       {/* Original Video Info */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Original Video</h3>
-          <Badge variant="secondary" data-testid="original-resolution-badge">
+      <div className="adobe-panel p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-medium text-foreground tracking-tight">Source Media</h3>
+          <Badge variant="secondary" className="bg-surface text-muted-foreground border-border" data-testid="original-resolution-badge">
             {getResolutionLabel(video.originalResolution || '')}
           </Badge>
         </div>
         
         {/* Video Preview Placeholder */}
-        <div className="aspect-video bg-gray-900 rounded-lg mb-4 relative overflow-hidden">
-          <img 
-            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
-            alt="Video preview placeholder" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+        <div className="aspect-video bg-surface border border-border rounded-xl mb-6 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-background/10 to-surface/50"></div>
+          <div className="absolute inset-0 flex items-center justify-center">
             <button 
-              className="bg-white bg-opacity-90 rounded-full p-4 hover:bg-opacity-100 transition-all"
+              className="adobe-button-primary rounded-full p-4 hover:scale-105 transition-all duration-200"
               data-testid="play-original-video"
             >
-              <Play className="h-6 w-6 text-gray-800 ml-1" />
+              <Play className="h-6 w-6 text-white ml-0.5" />
             </button>
           </div>
-          <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
+          <div className="absolute bottom-3 right-3 glass-morphism text-foreground px-3 py-1 rounded-full text-sm font-medium">
             <span data-testid="original-duration">
               {formatDuration(video.duration || 0)}
             </span>
@@ -63,10 +59,10 @@ export default function VideoAnalysis({ video }: VideoAnalysisProps) {
         </div>
 
         {/* Video Details */}
-        <div className="space-y-3">
-          <div className="flex justify-between">
-            <span className="text-gray-600">Resolution:</span>
-            <span className="font-medium text-gray-900" data-testid="original-resolution">
+        <div className="space-y-4">
+          <div className="flex justify-between items-center">
+            <span className="text-muted-foreground text-sm">Resolution:</span>
+            <span className="font-medium text-foreground" data-testid="original-resolution">
               {video.originalResolution}
             </span>
           </div>
@@ -104,7 +100,7 @@ export default function VideoAnalysis({ video }: VideoAnalysisProps) {
       </div>
 
       {/* Enhanced Video Preview */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="adobe-panel p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-gray-900">Enhanced Preview</h3>
           <Badge className="bg-success text-white" data-testid="target-resolution-badge">
