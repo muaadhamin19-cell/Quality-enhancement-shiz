@@ -3,45 +3,45 @@
 @tailwind utilities;
 
 :root {
-  /* Adobe-inspired color scheme */
-  --background: hsl(218 27% 8%);
-  --foreground: hsl(0 0% 95%);
-  --card: hsl(218 20% 11%);
-  --card-foreground: hsl(0 0% 95%);
-  --popover: hsl(218 20% 11%);
-  --popover-foreground: hsl(0 0% 95%);
+  /* Pure black background with white text */
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(0 0% 100%);
+  --card: hsl(0 0% 5%);
+  --card-foreground: hsl(0 0% 100%);
+  --popover: hsl(0 0% 5%);
+  --popover-foreground: hsl(0 0% 100%);
   --primary: hsl(219 100% 65%);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(218 15% 15%);
-  --secondary-foreground: hsl(0 0% 80%);
-  --muted: hsl(218 15% 15%);
-  --muted-foreground: hsl(0 0% 60%);
+  --secondary: hsl(0 0% 10%);
+  --secondary-foreground: hsl(0 0% 90%);
+  --muted: hsl(0 0% 10%);
+  --muted-foreground: hsl(0 0% 70%);
   --accent: hsl(219 100% 65%);
   --accent-foreground: hsl(0 0% 100%);
   --destructive: hsl(0 75% 60%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(218 15% 20%);
-  --input: hsl(218 15% 15%);
+  --border: hsl(0 0% 15%);
+  --input: hsl(0 0% 10%);
   --ring: hsl(219 100% 65%);
   --radius: 0.75rem;
   --success: hsl(142 76% 55%);
   --warning: hsl(38 92% 50%);
-  --surface: hsl(218 20% 11%);
-  --surface-hover: hsl(218 15% 15%);
-  --surface-selected: hsl(218 25% 18%);
-  --sidebar: hsl(218 27% 8%);
-  --sidebar-foreground: hsl(0 0% 95%);
+  --surface: hsl(0 0% 5%);
+  --surface-hover: hsl(0 0% 10%);
+  --surface-selected: hsl(0 0% 15%);
+  --sidebar: hsl(0 0% 0%);
+  --sidebar-foreground: hsl(0 0% 100%);
   --sidebar-primary: hsl(219 100% 65%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(218 15% 15%);
-  --sidebar-accent-foreground: hsl(0 0% 80%);
-  --sidebar-border: hsl(218 15% 20%);
+  --sidebar-accent: hsl(0 0% 10%);
+  --sidebar-accent-foreground: hsl(0 0% 90%);
+  --sidebar-border: hsl(0 0% 15%);
   --sidebar-ring: hsl(219 100% 65%);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   
-  /* Adobe-style gradients */
+  /* Adobe-style gradients with pure black base */
   --gradient-primary: linear-gradient(135deg, hsl(219 100% 65%) 0%, hsl(240 100% 70%) 100%);
-  --gradient-surface: linear-gradient(145deg, hsl(218 20% 11%) 0%, hsl(218 25% 13%) 100%);
+  --gradient-surface: linear-gradient(145deg, hsl(0 0% 5%) 0%, hsl(0 0% 8%) 100%);
   --gradient-accent: linear-gradient(135deg, hsl(219 100% 65%) 0%, hsl(260 100% 70%) 100%);
 }
 
@@ -159,7 +159,7 @@
 }
 
 .glass-morphism {
-  background: hsl(218 20% 11% / 0.8);
+  background: hsl(0 0% 5% / 0.9);
   backdrop-filter: blur(20px);
   border: 1px solid hsl(0 0% 100% / 0.1);
 }
