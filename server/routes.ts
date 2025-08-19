@@ -156,11 +156,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const videoData = {
         filename: req.file.originalname,
         originalPath: req.file.path,
+        enhancedPath: null,
         originalResolution: `${videoStream.width}x${videoStream.height}`,
+        targetResolution: "3840x2160",
         fileSize: req.file.size,
         duration: Math.round(parseFloat(metadata.format.duration)),
         frameRate: Math.round(eval(videoStream.r_frame_rate)),
         codec: videoStream.codec_name,
+        qualitySetting: "high",
+        progressPercentage: 0,
+        processingStats: null,
         status: ProcessingStatus.UPLOADED,
       };
 

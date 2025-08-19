@@ -19,8 +19,8 @@ export default function ProcessingProgress({ video, onVideoUpdate }: ProcessingP
   });
 
   useEffect(() => {
-    if (updatedVideo && updatedVideo.id === video.id) {
-      onVideoUpdate(updatedVideo);
+    if (updatedVideo && typeof updatedVideo === 'object' && 'id' in updatedVideo && updatedVideo.id === video.id) {
+      onVideoUpdate(updatedVideo as Video);
     }
   }, [updatedVideo, video.id, onVideoUpdate]);
 

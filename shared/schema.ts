@@ -1,28 +1,26 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, jsonb } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const videos = pgTable("videos", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  filename: text("filename").notNull(),
-  originalPath: text("original_path").notNull(),
-  enhancedPath: text("enhanced_path"),
-  status: text("status").notNull().default("uploaded"), // uploaded, processing, completed, failed
-  originalResolution: text("original_resolution"),
-  targetResolution: text("target_resolution").default("3840x2160"),
-  fileSize: integer("file_size"),
-  duration: integer("duration"), // in seconds
-  frameRate: integer("frame_rate"),
-  codec: text("codec"),
-  qualitySetting: text("quality_setting").default("high"), // standard, high, maximum
-  progressPercentage: integer("progress_percentage").default(0),
-  processingStats: jsonb("processing_stats"), // frames processed, time elapsed, etc.
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+// Define video schema for in-memory storage
+export const videoSchema = z.object({
+  id: z.string(),
+  filename: z.string(),
+  originalPath: z.string(),
+  enhancedPath: z.string().nullable(),
+  status: z.string().default("uploaded"), // uploaded, processing, completed, failed
+  originalResolution: z.string().nullable(),
+  targetResolution: z.string().default("3840x2160"),
+  fileSize: z.number().nullable(),
+  duration: z.number().nullable(), // in seconds
+  frameRate: z.number().nullable(),
+  codec: z.string().nullable(),
+  qualitySetting: z.string().default("high"), // standard, high, maximum
+  progressPercentage: z.number().default(0),
+  processingStats: z.any().nullable(), // frames processed, time elapsed, etc.
+  createdAt: z.date(),
+  updatedAt: z.date().nullable(),
 });
 
-export const insertVideoSchema = createInsertSchema(videos).omit({
+export const insertVideoSchema = videoSchema.omit({
   id: true,
   createdAt: true,
   updatedAt: true,
@@ -32,7 +30,7 @@ export const updateVideoSchema = insertVideoSchema.partial();
 
 export type InsertVideo = z.infer<typeof insertVideoSchema>;
 export type UpdateVideo = z.infer<typeof updateVideoSchema>;
-export type Video = typeof videos.$inferSelect;
+export type Video = z.infer<typeof videoSchema>;
 
 // Processing status enum
 export const ProcessingStatus = {
